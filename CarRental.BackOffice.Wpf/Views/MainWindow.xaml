@@ -1,0 +1,177 @@
+﻿<Window x:Class="CarRental.BackOffice.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:CarRental.BackOffice.Wpf.Converters"
+        Title="Système de Gestion - Back Office"
+        Height="768" Width="1366"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="{StaticResource BackgroundColor}">
+
+    <Window.Resources>
+        <conv:BoolToAvailabilityConverter x:Key="BoolToAvailabilityConverter"/>
+        <conv:BoolToStatusConverter x:Key="BoolToStatusConverter"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryColor}" Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="0">
+                    <TextBlock Text="🚗" FontSize="28" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Text="Location Voitures - Back Office"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="1">
+                    <Border Background="White" CornerRadius="20" Padding="15,8" Margin="0,0,15,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="👤" FontSize="16" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="UserNameText"
+                                       Text="Utilisateur"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryColor}"
+                                       VerticalAlignment="Center"
+                                       Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Content="Déconnexion"
+                            Background="{StaticResource DangerColor}"
+                            Foreground="White"
+                            Padding="15,8"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Contenu principal -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Menu latéral -->
+            <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource BorderColor}" BorderThickness="0,0,1,0" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="MENU PRINCIPAL"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextSecondaryColor}"
+                                   Margin="10,10,10,15"/>
+                        <Button Style="{StaticResource MenuButton}" Click="DashboardButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📊" FontSize="18" Width="30"/>
+                                <TextBlock Text="Tableau de bord" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MenuButton}" Click="ClientsButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="👥" FontSize="18" Width="30"/>
+                                <TextBlock Text="Gestion Clients" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MenuButton}" Click="VehiclesButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🚗" FontSize="18" Width="30"/>
+                                <TextBlock Text="Gestion Véhicules" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MenuButton}" Click="VehicleTypesButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📋" FontSize="18" Width="30"/>
+                                <TextBlock Text="Types de Véhicules" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MenuButton}" Click="RentalsButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📅" FontSize="18" Width="30"/>
+                                <TextBlock Text="Gestion Locations" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MenuButton}" Click="PaymentsButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="💳" FontSize="18" Width="30"/>
+                                <TextBlock Text="Gestion Paiements" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Separator Margin="5,10"/>
+
+                        <Button Style="{StaticResource MenuButton}" Click="EmployeesButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="👨‍💼" FontSize="18" Width="30"/>
+                                <TextBlock Text="Gestion Employés" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource MenuButton}" Click="MaintenanceButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🔧" FontSize="18" Width="30"/>
+                                <TextBlock Text="Alertes Entretien" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Zone de contenu -->
+            <Border Grid.Column="1" Background="{StaticResource BackgroundColor}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ContentControl x:Name="ContentArea" Margin="20"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Barre de statut -->
+        <Border Grid.Row="2" Background="#333" Padding="15,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="© 2024 Système de Location de Voitures - Tous droits réservés"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           FontSize="12"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock x:Name="StatusText"
+                               Text="Prêt"
+                               Foreground="{StaticResource SuccessColor}"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Margin="0,0,15,0"/>
+                    <TextBlock Text="Connexion:" Foreground="White" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

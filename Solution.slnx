@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CarRental.BackOffice.Wpf/CarRental.BackOffice.Wpf.csproj" />
+  <Project Path="CarRental.Data/CarRental.Data.csproj" />
+  <Project Path="CarRental.Domain/CarRental.Domain.csproj" />
+  <Project Path="CarRental.FrontOffice.Web/CarRental.FrontOffice.Web.csproj" />
+</Solution>

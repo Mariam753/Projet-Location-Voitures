@@ -1,0 +1,74 @@
+﻿@model CarRental.FrontOffice.Web.Models.ContactViewModel
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <h2>Contactez-Nous</h2>
+            <p class="lead">Une question? N'hésitez pas à nous contacter!</p>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5><i class="bi bi-geo-alt text-primary"></i> Adresse</h5>
+                    <p>Avenue Mohammed V<br>Marrakech, Maroc</p>
+
+                    <h5><i class="bi bi-telephone text-primary"></i> Téléphone</h5>
+                    <p>+212 5XX-XXXXXX</p>
+
+                    <h5><i class="bi bi-envelope text-primary"></i> Email</h5>
+                    <p>contact@locationvoitures.com</p>
+
+                    <h5><i class="bi bi-clock text-primary"></i> Horaires</h5>
+                    <p>
+                        Lundi - Vendredi: 8h - 18h<br>
+                        Samedi - Dimanche: 9h - 17h
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Envoyez-nous un message</h4>
+
+                    <form asp-action="Contact" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" type="email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Subject" class="form-label"></label>
+                            <input asp-for="Subject" class="form-control" />
+                            <span asp-validation-for="Subject" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label"></label>
+                            <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-send"></i> Envoyer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

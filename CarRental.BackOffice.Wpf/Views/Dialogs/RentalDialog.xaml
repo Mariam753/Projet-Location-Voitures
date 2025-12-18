@@ -1,0 +1,30 @@
+﻿<Window x:Class="CarRental.BackOffice.Wpf.Views.Dialogs.RentalDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Location" Height="300" Width="400" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <StackPanel>
+            <TextBlock Text="Détails de la location" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <StackPanel Margin="0,5">
+                <TextBlock Text="Client:"/>
+                <TextBox x:Name="ClientTextBox"/>
+            </StackPanel>
+            <StackPanel Margin="0,5">
+                <TextBlock Text="Véhicule:"/>
+                <TextBox x:Name="VehicleTextBox"/>
+            </StackPanel>
+            <StackPanel Margin="0,5">
+                <TextBlock Text="Date de début:"/>
+                <DatePicker x:Name="StartDatePicker"/>
+            </StackPanel>
+            <StackPanel Margin="0,5">
+                <TextBlock Text="Date de fin:"/>
+                <DatePicker x:Name="EndDatePicker"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <Button Content="Annuler" Width="80" Margin="5" Click="Cancel_Click"/>
+                <Button Content="Enregistrer" Width="80" Margin="5" Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

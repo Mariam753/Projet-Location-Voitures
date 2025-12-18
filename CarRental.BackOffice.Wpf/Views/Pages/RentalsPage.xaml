@@ -1,0 +1,8 @@
+﻿<UserControl x:Class="CarRental.BackOffice.Wpf.Views.Pages.RentalsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock x:Name="RentalCountText" Text="Locations"/>
+        <DataGrid x:Name="RentalsDataGrid"/>
+    </StackPanel>
+</UserControl>

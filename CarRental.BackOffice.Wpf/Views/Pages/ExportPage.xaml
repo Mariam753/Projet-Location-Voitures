@@ -1,0 +1,10 @@
+﻿<UserControl x:Class="CarRental.BackOffice.Wpf.Views.Pages.ExportPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="20">
+        <TextBlock Text="Exportation de Données" FontSize="24" FontWeight="Bold"/>
+        <Button Content="Exporter Véhicules (Excel)" Click="ExportVehiclesExcelButton_Click" Margin="0,10"/>
+        <Button Content="Exporter Locations (Excel)" Click="ExportRentalsExcelButton_Click" Margin="0,10"/>
+        <Button Content="Exporter Clients (CSV)" Click="ExportClientsCsvButton_Click" Margin="0,10"/>
+    </StackPanel>
+</UserControl>

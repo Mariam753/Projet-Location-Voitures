@@ -1,0 +1,37 @@
+﻿<Window x:Class="CarRental.BackOffice.Wpf.Views.Dialogs.MaintenanceAlertDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nouvelle Alerte d'Entretien" Height="400" Width="500"
+        WindowStartupLocation="CenterScreen">
+    <Border Style="{StaticResource Card}" Margin="20">
+        <StackPanel>
+            <TextBlock Text="Nouvelle Alerte d'Entretien" Style="{StaticResource SubtitleText}"/>
+
+            <TextBlock Text="Véhicule" Style="{StaticResource LabelText}"/>
+            <ComboBox x:Name="VehicleComboBox" 
+                      IsEnabled="False"
+                      Margin="0,0,0,10" 
+                      Height="35"/>
+
+            <TextBlock Text="Type d'entretien" Style="{StaticResource LabelText}"/>
+            <ComboBox x:Name="TypeComboBox" 
+                      IsEnabled="False"
+                      Margin="0,0,0,10" 
+                      Height="35"/>
+
+            <TextBlock Text="Description" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="DescriptionTextBox" 
+                    IsReadOnly="True"
+                    Style="{StaticResource ModernTextBox}" 
+                    Height="100" 
+                    TextWrapping="Wrap"
+                    AcceptsReturn="True"
+                    Margin="0,0,0,20"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Annuler" Width="100" Margin="0,0,10,0" Click="CancelButton_Click"/>
+                <Button Content="Enregistrer" Style="{StaticResource PrimaryButton}" Width="100" Click="SaveButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

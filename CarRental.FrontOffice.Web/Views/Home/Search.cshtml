@@ -1,0 +1,86 @@
+﻿@model CarRental.FrontOffice.Web.Models.VehicleSearchViewModel
+
+@{
+    ViewData["Title"] = "Résultats de recherche";
+    var vehicleTypes = ViewBag.VehicleTypes as List<CarRental.Domain.Entities.VehicleType>;
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f6fa;
+        margin: 0;
+        padding: 0;
+    }
+
+    .search-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #2c3e50;
+    }
+
+    .vehicle-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .vehicle-card {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.2s;
+    }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .vehicle-card h4 {
+            margin: 10px 0;
+            color: #2980b9;
+        }
+
+        .vehicle-card p {
+            margin: 5px 0;
+            color: #34495e;
+        }
+
+    .no-results {
+        text-align: center;
+        color: #7f8c8d;
+        font-size: 18px;
+        margin-top: 40px;
+    }
+</style>
+
+<div class="search-container">
+    <h2>Résultats de recherche</h2>
+
+    @if (Model.Results == null || !Model.Results.Any())
+    {
+        <p class="no-results">Aucun véhicule correspondant trouvé.</p>
+    }
+    else
+    {
+        <div class="vehicle-grid">
+            @foreach (var vehicle in Model.Results)
+            {
+                <div class="vehicle-card">
+                    <h4>@vehicle.Brand @vehicle.Model</h4>
+                    <p>Type: @vehicle.VehicleType.Name</p>
+                    <p>Prix par jour: @vehicle.DailyRate €</p>
+                    <p>Disponibilité: @(vehicle.IsAvailable ? "Disponible" : "Indisponible")</p>
+                </div>
+            }
+        </div>
+    }
+</div>

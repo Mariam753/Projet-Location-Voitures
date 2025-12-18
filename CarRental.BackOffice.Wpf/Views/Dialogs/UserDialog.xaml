@@ -1,0 +1,22 @@
+﻿<Window x:Class="CarRental.BackOffice.Wpf.Views.Dialogs.UserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Utilisateur" Height="250" Width="400" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <StackPanel>
+            <TextBlock x:Name="TitleText" Text="Détails utilisateur" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+            <StackPanel Margin="0,5">
+                <TextBlock Text="Nom:"/>
+                <TextBox x:Name="NameTextBox"/>
+            </StackPanel>
+            <StackPanel Margin="0,5">
+                <TextBlock Text="Email:"/>
+                <TextBox x:Name="EmailTextBox"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <Button Content="Annuler" Width="80" Margin="5" Click="Cancel_Click"/>
+                <Button Content="Valider" Width="80" Margin="5" Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

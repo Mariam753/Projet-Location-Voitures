@@ -1,0 +1,130 @@
+﻿@model CarRental.FrontOffice.Web.Models.BookingViewModel
+@{
+    ViewData["Title"] = "Réserver";
+}
+
+<div class="container my-5">
+    <div class="row">
+        <!-- Vehicle Info -->
+        <div class="col-lg-5">
+            <div class="card shadow-lg sticky-top" style="top: 100px;">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-car-front"></i> Véhicule Sélectionné</h4>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.Vehicle.ImagePath))
+                    {
+                        <img src="@Model.Vehicle.ImagePath" class="img-fluid rounded mb-3" alt="@Model.Vehicle.FullName">
+                    }
+                    else
+                    {
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded mb-3" style="height: 200px;">
+                            <i class="bi bi-car-front display-1"></i>
+                        </div>
+                    }
+
+                    <h3>@Model.Vehicle.Brand @Model.Vehicle.Model</h3>
+                    <p class="text-muted">@Model.Vehicle.Year | @Model.Vehicle.VehicleType?.Name</p>
+
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-people text-primary"></i> @Model.Vehicle.Seats places</li>
+                        <li><i class="bi bi-palette text-primary"></i> @Model.Vehicle.Color</li>
+                        <li><i class="bi bi-speedometer2 text-primary"></i> @Model.Vehicle.Mileage km</li>
+                    </ul>
+
+                    <div class="bg-light p-3 rounded">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tarif journalier:</span>
+                            <strong>@Model.Vehicle.DailyRate.ToString("N2") MAD</strong>
+                        </div>
+                        <div id="calculation" class="border-top pt-2" style="display: none;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Durée:</span>
+                                <strong id="duration">0 jour(s)</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold">TOTAL:</span>
+                                <h4 class="text-primary mb-0" id="total">0 MAD</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="col-lg-7">
+            <div class="card shadow-lg">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-calendar-check"></i> Formulaire de Réservation</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Book" method="post" id="bookingForm">
+                        <input type="hidden" asp-for="VehicleId" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="StartDate" class="form-label fw-bold"></label>
+                            <input asp-for="StartDate" class="form-control form-control-lg" type="date" id="startDate" />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="EndDate" class="form-label fw-bold"></label>
+                            <input asp-for="EndDate" class="form-control form-control-lg" type="date" id="endDate" />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Notes" class="form-label fw-bold"></label>
+                            <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Informations supplémentaires..."></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Important:</strong> Présentez-vous à l'agence 30 minutes avant l'heure de prise en charge avec votre permis de conduire et une pièce d'identité.
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-check-circle"></i> Confirmer la Réservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const dailyRate = @Model.Vehicle.DailyRate;
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+
+        function calculateTotal() {
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+
+            if (startDate && endDate && endDate > startDate) {
+                const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+                const total = days * dailyRate;
+
+                document.getElementById('calculation').style.display = 'block';
+                document.getElementById('duration').textContent = days + ' jour(s)';
+                document.getElementById('total').textContent = total.toFixed(2) + ' MAD';
+            }
+        }
+
+        startDateInput.addEventListener('change', calculateTotal);
+        endDateInput.addEventListener('change', calculateTotal);
+
+        // Set min dates
+        const today = new Date().toISOString().split('T')[0];
+        startDateInput.setAttribute('min', today);
+        startDateInput.addEventListener('change', function() {
+            endDateInput.setAttribute('min', this.value);
+        });
+    </script>
+}

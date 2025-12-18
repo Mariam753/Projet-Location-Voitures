@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="CarRental.BackOffice.Wpf.Views.Pages.ReportsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <TextBlock Text="📈 Rapports"
+                   FontSize="22"
+                   FontWeight="Bold"/>
+    </Grid>
+</UserControl>

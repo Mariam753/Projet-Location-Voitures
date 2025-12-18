@@ -1,0 +1,104 @@
+﻿@model CarRental.Domain.Entities.Rental
+@{
+    ViewData["Title"] = "Confirmation";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <i class="bi bi-check-circle display-1"></i>
+                    <h2 class="mt-3 mb-0">Réservation Confirmée!</h2>
+                </div>
+                <div class="card-body p-5">
+                    <div class="alert alert-success">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Félicitations!</strong> Votre réservation a été enregistrée avec succès.
+                        Un email de confirmation a été envoyé à <strong>@Model.Client.Email</strong>
+                    </div>
+
+                    <h4 class="mb-4">Détails de la Réservation</h4>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>N° de Réservation:</strong></p>
+                            <p class="text-primary fs-4 fw-bold">#@Model.RentalId.ToString("D6")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>Date de création:</strong></p>
+                            <p>@Model.CreatedDate.ToString("dd/MM/yyyy HH:mm")</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="bi bi-car-front text-primary"></i> Véhicule</h5>
+                            <p class="mb-0">@Model.Vehicle.FullName</p>
+                            <small class="text-muted">@Model.Vehicle.VehicleType.Name - @Model.Vehicle.RegistrationNumber</small>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-calendar-check text-success"></i> Date de début</h6>
+                                    <p class="mb-0 fw-bold">@Model.StartDate.ToString("dddd dd MMMM yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-calendar-x text-danger"></i> Date de fin</h6>
+                                    <p class="mb-0 fw-bold">@Model.EndDate.ToString("dddd dd MMMM yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <p class="mb-0 text-muted">Durée</p>
+                                    <p class="fw-bold">@Model.DurationDays jour(s)</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="mb-0 text-muted">Tarif journalier</p>
+                                    <p class="fw-bold">@Model.Vehicle.DailyRate.ToString("N2") MAD</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="mb-0 text-muted">MONTANT TOTAL</p>
+                                    <h4 class="text-success mb-0">@Model.TotalAmount.ToString("N2") MAD</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.QRCode))
+                    {
+                        <div class="text-center mb-4">
+                            <h5>Code QR de Validation</h5>
+                            <img src="data:image/png;base64,@Model.QRCode" alt="QR Code" class="img-fluid" style="max-width: 200px;" />
+                            <p class="text-muted small">Présentez ce code lors de la prise en charge</p>
+                        </div>
+                    }
+
+                    <div class="d-grid gap-2">
+                        <a asp-action="DownloadReceipt" asp-route-id="@Model.RentalId" class="btn btn-primary btn-lg">
+                            <i class="bi bi-download"></i> Télécharger le Bon de Réservation (PDF)
+                        </a>
+                        <a asp-action="MyRentals" class="btn btn-outline-secondary">
+                            <i class="bi bi-list"></i> Voir Mes Locations
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
+                            <i class="bi bi-house"></i> Retour à l'Accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
